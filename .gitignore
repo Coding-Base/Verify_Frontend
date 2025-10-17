@@ -1,0 +1,42 @@
+# Python
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.so
+*.egg
+*.egg-info/
+.eggs/
+dist/
+build/
+develop-eggs/
+.installed.cfg
+*.manifest
+*.spec
+
+# Django / env
+*.log
+*.pot
+*.py[co]
+*.sqlite3
+db.sqlite3
+*.db
+local_settings.py
+.env
+.env.*
+venv/
+env/
+ENV/
+.venv/
+*.bak
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Static / media (collected files, user uploads)
+staticfiles/
+media/
+uploads/
+node_modules/
