@@ -10,6 +10,7 @@ import Rate from './pages/Rate';
 import Dashboard from './pages/Dashboard';
 import Register from './pages/Register';
 import Report from './components/ReportUser';
+import ProjectPublicPage from './pages/ProjectPublicPage';
 import AwaitingVerification from './pages/AwaitingVerification';
 import './index.css';
 
@@ -26,7 +27,7 @@ function App(){
         <Route path='/technician/me/profile/:id' element={<Profile/>} />
         <Route path='/report' element={<Report/>} />
         <Route path='/rate/:publicId' element={<Rate/>} />
-       
+        <Route path='/project/:publicId' element={<ProjectPublicPage/>} />
         <Route path='/login' element={<Login/>} />
         <Route path='/register' element={<Register/>} />
         <Route path='/dashboard/*' element={<Dashboard/>} />

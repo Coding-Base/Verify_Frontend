@@ -41,7 +41,8 @@ module.exports = {
         'gradient-conic': 'conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))',
       },
       fontFamily: {
-        'serif': ['Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
+        // Prefer the Merriweather webfont (added in index.html), fall back to system serif fonts
+        'serif': ['"Merriweather"', 'Georgia', 'Cambria', '"Times New Roman"', 'Times', 'serif'],
       },
       backdropBlur: {
         xs: '2px',

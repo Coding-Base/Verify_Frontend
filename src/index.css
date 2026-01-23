@@ -3,6 +3,11 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Use Merriweather (classic serif) as the site's default font. */
+body {
+  font-family: 'Merriweather', Georgia, Cambria, "Times New Roman", Times, serif;
+}
+
 /* Custom animation delays */
 .animation-delay-1000 {
   animation-delay: 1s;

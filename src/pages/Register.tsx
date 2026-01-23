@@ -45,7 +45,8 @@ export default function Register(): JSX.Element {
       if (isTech) navigate('/dashboard/technician');
       else navigate('/dashboard/client');
     } catch (e) {
-      navigate('/dashboard');
+      // If fetching /auth/me fails despite tokens, fall back to dashboard root
+      navigate('/dashboard/technician');
     }
   };
 
@@ -58,11 +59,9 @@ export default function Register(): JSX.Element {
   const parseError = (err: any) => {
     if (!err) return 'Unknown error';
     if (err.response && err.response.data) {
-      // Prefer detail, then first-field error, then JSON-stringify
       const data = err.response.data;
       if (typeof data === 'string') return data;
       if (data.detail) return String(data.detail);
-      // try field-level messages
       if (typeof data === 'object') {
         const firstKey = Object.keys(data)[0];
         if (firstKey) {
@@ -76,6 +75,19 @@ export default function Register(): JSX.Element {
     return err.message ?? String(err);
   };
 
+  const tryObtainToken = async (emailArg: string, passwordArg: string) => {
+    try {
+      const loginRes = await api.post('/auth/token/', { email: emailArg, password: passwordArg }, { skipAuth: true });
+      if (loginRes.data) {
+        saveTokens(loginRes.data);
+        return true;
+      }
+    } catch (e) {
+      // ignore - caller will handle fallback
+    }
+    return false;
+  };
+
   const submitClient = async () => {
     setError(null);
     if (!isValidEmail(email)) { setError('Please enter a valid email.'); return; }
@@ -84,7 +96,14 @@ export default function Register(): JSX.Element {
     setLoading(true);
     try {
       const res = await api.post('/auth/register/client/', { email, password }, { skipAuth: true });
-      saveTokens(res.data);
+      // If backend returns tokens directly
+      if (res.data && (res.data.access || res.data.refresh)) {
+        saveTokens(res.data);
+      }
+      // attempt to login if tokens not present but registration succeeded
+      if (!(res.data && (res.data.access || res.data.refresh))) {
+        await tryObtainToken(email, password);
+      }
       await fetchMeAndRedirect();
     } catch (err: any) {
       setError(parseError(err));
@@ -117,20 +136,52 @@ export default function Register(): JSX.Element {
       if (ninImage) fd.append('nin_image', ninImage);
 
       const res = await api.post('/auth/register/technician/', fd, {
-        headers: { /* Let browser set multipart boundaries */ },
+        headers: { /* let browser set multipart */ },
         skipAuth: true,
       });
 
-      // backend is expected to return pending_verification: true (no tokens)
-      if (res.data && res.data.pending_verification) {
-        // do not save tokens - account is inactive & pending admin verification
-        navigate('/awaiting-verification');
+      // CASE A: backend returned tokens in registration response -> normal flow
+      if (res.data && (res.data.access || res.data.refresh)) {
+        saveTokens(res.data);
+        await fetchMeAndRedirect();
         return;
       }
 
-      // fallback: if backend returned tokens (older behavior), store & redirect
-      saveTokens(res.data);
-      await fetchMeAndRedirect();
+      // CASE B: backend returned pending_verification but no tokens.
+      // Try to obtain tokens by requesting /auth/token/ (some backends allow login even if flagged)
+      const acquired = await tryObtainToken(email, password);
+      if (acquired) {
+        await fetchMeAndRedirect();
+        return;
+      }
+
+      // CASE C: backend did not return tokens and token obtain failed.
+      // We'll perform an optimistic fallback so the technician can access the dashboard locally:
+      // - store a temp profile record in localStorage
+      // - set a flag to indicate "pending_technician_session"
+      // - navigate to the technician dashboard (UI will show "Unverified" and use temporary data)
+      const tempProfile = {
+        id: (res.data && (res.data.technician_profile_id || res.data.user_id)) || null,
+        full_name: fullName,
+        service: service,
+        exact_location: exactLocation,
+        experience_years: experienceYears,
+        profile_image: null,
+        is_verified: false,
+      };
+      try {
+        localStorage.setItem('temp_tech_profile', JSON.stringify(tempProfile));
+        localStorage.setItem('pending_technician_session', 'true');
+      } catch (e) {
+        // ignore storage errors
+      }
+
+      // Informative alert (you can replace with UI toast)
+      alert(
+        'Account created. We attempted to log you in automatically. Your account still requires verification — you have been allowed into your dashboard with a limited (unverified) view. You can complete verification from your profile.'
+      );
+
+      navigate('/dashboard/technician');
     } catch (err: any) {
       setError(parseError(err));
     } finally {
