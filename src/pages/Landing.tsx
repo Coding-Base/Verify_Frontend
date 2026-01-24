@@ -353,7 +353,6 @@ export default function Landing() {
             </div>
           </div>
         </section>
-        </section>
 
         {/* CTA Section */}
         <section className="py-12 md:py-20 bg-gradient-to-br from-slate-900 to-slate-800 text-white">
