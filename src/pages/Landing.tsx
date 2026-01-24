@@ -296,27 +296,27 @@ export default function Landing() {
               {/* Right Column: image gallery */}
               <div className="space-y-6 md:space-y-8">
                 <div className="rounded-lg overflow-hidden shadow-sm">
-                  <img src="https://source.unsplash.com/1200x800/?craftsman,workshop" alt="Craftsman workshop" className="w-full h-64 object-cover sm:h-80" loading="lazy" decoding="async" width="1200" height="800" />
+                  <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1200&h=800&fit=crop" alt="Craftsman workshop" className="w-full h-64 object-cover sm:h-80" loading="lazy" decoding="async" width="1200" height="800" />
                 </div>
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img src="https://source.unsplash.com/800x600/?electrician" alt="Electrician at work" className="w-full h-40 object-cover sm:h-48" loading="lazy" decoding="async" width="800" height="600" />
+                    <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&h=600&fit=crop" alt="Electrician at work" className="w-full h-40 object-cover sm:h-48" loading="lazy" decoding="async" width="800" height="600" />
                   </div>
                   <div className="rounded-lg overflow-hidden shadow-sm">
-                    <img src="https://source.unsplash.com/800x600/?plumber" alt="Plumber on site" className="w-full h-40 object-cover sm:h-48" loading="lazy" decoding="async" width="800" height="600" />
+                    <img src="https://images.unsplash.com/photo-1516914943179-036e96b4ef84?w=800&h=600&fit=crop" alt="Plumber on site" className="w-full h-40 object-cover sm:h-48" loading="lazy" decoding="async" width="800" height="600" />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-3 gap-3">
                   <div className="col-span-1 rounded-lg overflow-hidden">
-                    <img src="https://source.unsplash.com/400x400/?carpenter" alt="Carpenter" className="w-full h-24 object-cover" loading="lazy" decoding="async" width="400" height="400" />
+                    <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=400&h=400&fit=crop" alt="Carpenter" className="w-full h-24 object-cover" loading="lazy" decoding="async" width="400" height="400" />
                   </div>
                   <div className="col-span-1 rounded-lg overflow-hidden">
-                    <img src="https://source.unsplash.com/400x400/?tools" alt="Tools and equipment" className="w-full h-24 object-cover" loading="lazy" decoding="async" width="400" height="400" />
+                    <img src="https://images.unsplash.com/photo-1577720643272-265e434b3bf5?w=400&h=400&fit=crop" alt="Tools and equipment" className="w-full h-24 object-cover" loading="lazy" decoding="async" width="400" height="400" />
                   </div>
                   <div className="col-span-1 rounded-lg overflow-hidden">
-                    <img src="https://source.unsplash.com/400x400/?construction" alt="Construction site" className="w-full h-24 object-cover" loading="lazy" decoding="async" width="400" height="400" />
+                    <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=400&h=400&fit=crop" alt="Construction site" className="w-full h-24 object-cover" loading="lazy" decoding="async" width="400" height="400" />
                   </div>
                 </div>
               </div>
@@ -335,7 +335,7 @@ export default function Landing() {
             <div className="grid sm:grid-cols-3 gap-6">
               <article className="bg-slate-50 rounded-xl p-4 hover:shadow-lg transition-shadow">
                 <div className="rounded-md overflow-hidden mb-3">
-                  <img src="https://source.unsplash.com/800x500/?home-repair" alt="Home repair" className="w-full h-40 object-cover" loading="lazy" decoding="async" width="800" height="500" />
+                  <img src="https://images.unsplash.com/photo-1533909196993-b3e24a42a207?w=800&h=500&fit=crop" alt="Home repair" className="w-full h-40 object-cover" loading="lazy" decoding="async" width="800" height="500" />
                 </div>
                 <h4 className="font-semibold text-slate-900 mb-2">How to Choose the Right Craftsman</h4>
                 <p className="text-sm text-slate-600">Key questions to ask, verification checkpoints, and what to expect in quotes.</p>
@@ -343,7 +343,7 @@ export default function Landing() {
 
               <article className="bg-slate-50 rounded-xl p-4 hover:shadow-lg transition-shadow">
                 <div className="rounded-md overflow-hidden mb-3">
-                  <img src="https://source.unsplash.com/800x500/?renovation" alt="Renovation" className="w-full h-40 object-cover" loading="lazy" decoding="async" width="800" height="500" />
+                  <img src="https://images.unsplash.com/photo-1574046639803-683ee6d66f89?w=800&h=500&fit=crop" alt="Renovation" className="w-full h-40 object-cover" loading="lazy" decoding="async" width="800" height="500" />
                 </div>
                 <h4 className="font-semibold text-slate-900 mb-2">Preparing for a Home Project</h4>
                 <p className="text-sm text-slate-600">A checklist to get your site ready and avoid common delays and extra costs.</p>
@@ -351,7 +351,7 @@ export default function Landing() {
 
               <article className="bg-slate-50 rounded-xl p-4 hover:shadow-lg transition-shadow">
                 <div className="rounded-md overflow-hidden mb-3">
-                  <img src="https://source.unsplash.com/800x500/?safety,tools" alt="Safety and tools" className="w-full h-40 object-cover" loading="lazy" decoding="async" width="800" height="500" />
+                  <img src="https://images.unsplash.com/photo-1516415520004-de652dca89ff?w=800&h=500&fit=crop" alt="Safety and tools" className="w-full h-40 object-cover" loading="lazy" decoding="async" width="800" height="500" />
                 </div>
                 <h4 className="font-semibold text-slate-900 mb-2">Understanding Pricing & Estimates</h4>
                 <p className="text-sm text-slate-600">Learn how prices are estimated and how to compare multiple quotes effectively.</p>
