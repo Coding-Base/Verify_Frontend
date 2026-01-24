@@ -60,6 +60,7 @@ export default function Profile() {
   const [ratings, setRatings] = useState<Rating[]>([]);
   const [loading, setLoading] = useState(true);
   const [copied, setCopied] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
     if (!id) return;
@@ -153,32 +154,67 @@ export default function Profile() {
                   </svg>
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold font-serif text-slate-900">Verify</h1>
+                  <h1 className="text-lg sm:text-xl font-bold font-serif text-slate-900">Verify</h1>
                   <p className="text-slate-600 text-xs">Professional Profile</p>
                 </div>
               </Link>
             </div>
 
-            <div className="flex items-center space-x-6">
-              <Link to="/market" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+              <Link to="/market" className="text-slate-700 hover:text-slate-900 font-medium transition-colors text-sm lg:text-base">
                 Marketplace
               </Link>
-              <Link to="/" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
+              <Link to="/" className="text-slate-700 hover:text-slate-900 font-medium transition-colors text-sm lg:text-base">
                 Home
               </Link>
             </div>
+
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="md:hidden p-2 rounded-lg hover:bg-slate-100 transition-colors"
+            >
+              <svg className="w-6 h-6 text-slate-900" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {mobileMenuOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                ) : (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                )}
+              </svg>
+            </button>
           </div>
+
+          {/* Mobile Navigation Menu */}
+          {mobileMenuOpen && (
+            <div className="md:hidden pb-4 space-y-2 border-t border-slate-200 pt-4">
+              <Link
+                to="/market"
+                className="block px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Marketplace
+              </Link>
+              <Link
+                to="/"
+                className="block px-4 py-2 text-slate-700 hover:bg-slate-100 rounded-lg transition-colors"
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                Home
+              </Link>
+            </div>
+          )}
         </div>
       </nav>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {/* Profile Header */}
-        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-8">
-          <div className="p-8">
-            <div className="flex flex-col lg:flex-row gap-8 items-start">
+        <div className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-6 sm:mb-8">
+          <div className="p-4 sm:p-6 md:p-8">
+            <div className="flex flex-col lg:flex-row gap-4 sm:gap-6 md:gap-8 items-start">
               {/* Profile Image */}
-              <div className="flex-shrink-0">
-                <div className="relative w-48 h-48 bg-gradient-to-br from-slate-600 to-slate-700 rounded-2xl flex items-center justify-center overflow-hidden">
+              <div className="flex-shrink-0 w-full sm:w-auto">
+                <div className="relative w-full sm:w-40 md:w-48 h-40 md:h-48 bg-gradient-to-br from-slate-600 to-slate-700 rounded-2xl flex items-center justify-center overflow-hidden mx-auto sm:mx-0">
                   {/* Image */}
                   {profile.profile_image ? (
                     <img

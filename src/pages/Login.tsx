@@ -65,8 +65,8 @@ export default function Login(): JSX.Element {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
-      {/* Left Sidebar - Matching ClientDashboard */}
+    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+      {/* Left Sidebar - Hidden on mobile */}
       <aside className="hidden lg:flex lg:w-1/2 bg-slate-900 text-white flex-col justify-between p-12">
         <div>
           <div className="flex items-center space-x-3 mb-16">
@@ -135,33 +135,33 @@ export default function Login(): JSX.Element {
       </aside>
 
       {/* Right Content - Login Form */}
-      <div className="flex-1 flex items-center justify-center p-8">
-        <div className="max-w-md w-full space-y-8">
+      <div className="flex-1 flex flex-col items-center justify-center p-4 sm:p-8">
+        <div className="max-w-md w-full space-y-6 sm:space-y-8">
           {/* Mobile Logo */}
-          <div className="lg:hidden text-center mb-8">
+          <div className="lg:hidden text-center mb-6 sm:mb-8">
             <div className="flex items-center justify-center space-x-3 mb-4">
-              <div className="w-12 h-12 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center">
                 <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                 </svg>
               </div>
               <div>
-                <h1 className="text-2xl font-bold font-serif">Verify</h1>
-                <p className="text-slate-600 text-sm">Trusted Craftsmen Platform</p>
+                <h1 className="text-xl sm:text-2xl font-bold font-serif">Verify</h1>
+                <p className="text-slate-600 text-xs sm:text-sm">Trusted Craftsmen Platform</p>
               </div>
             </div>
           </div>
 
           {/* Login Card */}
-          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
-            <div className="text-center mb-8">
-              <h2 className="text-2xl font-bold text-slate-900 font-serif">Sign In</h2>
-              <p className="text-slate-600 mt-2">Access your Verify account</p>
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+            <div className="text-center mb-6 sm:mb-8">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 font-serif">Sign In</h2>
+              <p className="text-slate-600 mt-1 sm:mt-2 text-sm sm:text-base">Access your Verify account</p>
             </div>
 
-            <form onSubmit={handleLogin} className="space-y-6">
+            <form onSubmit={handleLogin} className="space-y-4 sm:space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
                   Email Address
                 </label>
                 <div className="relative">
@@ -169,7 +169,7 @@ export default function Login(): JSX.Element {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white"
+                    className="w-full px-4 py-2 sm:py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white text-sm sm:text-base"
                     required
                     placeholder="you@example.com"
                   />
@@ -182,7 +182,7 @@ export default function Login(): JSX.Element {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-2">
                   Password
                 </label>
                 <div className="relative">
@@ -190,7 +190,7 @@ export default function Login(): JSX.Element {
                     type="password"
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white"
+                    className="w-full px-4 py-2 sm:py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all duration-200 bg-white text-sm sm:text-base"
                     required
                     placeholder="Enter your password"
                   />
@@ -204,11 +204,11 @@ export default function Login(): JSX.Element {
 
               {error && (
                 <div className="bg-red-50 border border-red-200 rounded-xl p-4">
-                  <div className="flex items-center">
-                    <svg className="h-5 w-5 text-red-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <div className="flex items-start gap-2 sm:gap-3">
+                    <svg className="h-5 w-5 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
-                    <span className="text-red-700 text-sm font-medium">{error}</span>
+                    <span className="text-red-700 text-xs sm:text-sm font-medium">{error}</span>
                   </div>
                 </div>
               )}
@@ -216,35 +216,35 @@ export default function Login(): JSX.Element {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 px-4 rounded-lg hover:from-blue-700 hover:to-purple-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-sm hover:shadow-md"
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 sm:py-3 px-4 rounded-lg hover:from-blue-700 hover:to-purple-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed font-semibold shadow-sm hover:shadow-md text-sm sm:text-base"
               >
                 {loading ? (
                   <div className="flex items-center justify-center">
                     <div className="animate-spin w-4 h-4 border-2 border-white border-t-transparent rounded-full mr-2"></div>
-                    Signing in...
+                    <span>Signing in...</span>
                   </div>
                 ) : (
                   <div className="flex items-center justify-center">
                     <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
                     </svg>
-                    Sign in to Verify
+                    <span>Sign in to Verify</span>
                   </div>
                 )}
               </button>
 
-              <div className="text-center pt-4">
-                <span className="text-slate-600 text-sm">Don't have an account? </span>
+              <div className="text-center pt-2 sm:pt-4">
+                <span className="text-slate-600 text-xs sm:text-sm">Don't have an account? </span>
                 <Link 
                   to="/register" 
-                  className="text-blue-600 hover:text-blue-700 font-semibold text-sm hover:underline transition-colors"
+                  className="text-blue-600 hover:text-blue-700 font-semibold text-xs sm:text-sm hover:underline transition-colors"
                 >
                   Create account
                 </Link>
               </div>
             </form>
 
-            <div className="mt-8 pt-6 border-t border-slate-200">
+            <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200">
               <p className="text-xs text-slate-500 text-center">
                 By signing in, you agree to our Terms of Service and Privacy Policy
               </p>

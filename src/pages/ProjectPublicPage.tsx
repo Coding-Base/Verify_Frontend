@@ -55,14 +55,14 @@ export default function ProjectPublicPage() {
   }
 
   if (loading) return (
-    <div className="p-8 flex items-center justify-center min-h-screen">
+    <div className="p-4 sm:p-8 flex items-center justify-center min-h-screen">
       <div className="animate-spin w-10 h-10 border-4 border-blue-600 border-t-transparent rounded-full"></div>
     </div>
   );
 
   if (error) return (
-    <div className="p-8">
-      <div className="bg-red-50 border border-red-200 rounded-xl p-6 text-red-700">
+    <div className="p-4 sm:p-8">
+      <div className="bg-red-50 border border-red-200 rounded-xl p-4 sm:p-6 text-red-700 text-sm sm:text-base">
         {error}
       </div>
     </div>
@@ -71,44 +71,42 @@ export default function ProjectPublicPage() {
   if (!project) return null;
 
   return (
-    <div className="min-h-screen bg-slate-50 p-8">
+    <div className="min-h-screen bg-slate-50 p-4 sm:p-6 md:p-8">
       <div className="max-w-4xl mx-auto bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
         {project.image && (
-          <img src={project.image} alt={project.title} className="w-full h-64 object-cover" />
+          <img src={project.image} alt={project.title} className="w-full h-48 sm:h-64 object-cover" />
         )}
 
-        <div className="p-8">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <h1 className="text-3xl font-bold font-serif mb-1">{project.title}</h1>
-              <p className="text-slate-600">{project.exact_location || 'Location not specified'}</p>
+        <div className="p-4 sm:p-6 md:p-8">
+          <div className="flex flex-col sm:flex-row items-start justify-between gap-4 mb-4">
+            <div className="flex-1 min-w-0">
+              <h1 className="text-2xl sm:text-3xl font-bold font-serif mb-1 break-words">{project.title}</h1>
+              <p className="text-slate-600 text-sm sm:text-base truncate">{project.exact_location || 'Location not specified'}</p>
             </div>
-            <div className="text-right">
-              <button
-                onClick={handleCopyLink}
-                className="px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg"
-              >
-                Copy Link
-              </button>
-            </div>
+            <button
+              onClick={handleCopyLink}
+              className="w-full sm:w-auto px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg text-sm sm:text-base hover:from-blue-700 hover:to-purple-700 transition-all whitespace-nowrap"
+            >
+              Copy Link
+            </button>
           </div>
 
           <div className="space-y-4">
             {project.client_name && (
               <div>
-                <h4 className="text-sm text-slate-600">Client</h4>
-                <p className="text-slate-900 font-medium">{project.client_name}</p>
+                <h4 className="text-xs sm:text-sm text-slate-600 font-semibold">Client</h4>
+                <p className="text-slate-900 font-medium text-sm sm:text-base">{project.client_name}</p>
               </div>
             )}
 
             <div>
-              <h4 className="text-sm text-slate-600">Description</h4>
-              <p className="text-slate-800 leading-relaxed whitespace-pre-line">{project.description || 'No description provided.'}</p>
+              <h4 className="text-xs sm:text-sm text-slate-600 font-semibold">Description</h4>
+              <p className="text-slate-800 leading-relaxed whitespace-pre-line text-sm sm:text-base">{project.description || 'No description provided.'}</p>
             </div>
 
             <div>
-              <h4 className="text-sm text-slate-600">Published</h4>
-              <p className="text-slate-700">
+              <h4 className="text-xs sm:text-sm text-slate-600 font-semibold">Published</h4>
+              <p className="text-slate-700 text-sm sm:text-base">
                 {project.created_at ? new Date(project.created_at).toLocaleDateString() : 'Unknown'}
               </p>
             </div>

@@ -124,10 +124,10 @@ export default function Rate() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="text-center">
           <div className="animate-spin w-12 h-12 border-4 border-blue-600 border-t-transparent rounded-full mx-auto mb-4"></div>
-          <p className="text-slate-600 font-serif">Loading technician profile...</p>
+          <p className="text-slate-600 font-serif text-sm sm:text-base">Loading technician profile...</p>
         </div>
       </div>
     );
@@ -135,16 +135,16 @@ export default function Rate() {
 
   if (!tech) {
     return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
         <div className="text-center">
-          <svg className="w-16 h-16 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-12 h-12 sm:w-16 sm:h-16 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
-          <h3 className="text-xl font-semibold text-slate-900 font-serif mb-2">Invalid Rating Link</h3>
-          <p className="text-slate-600 mb-4">The rating link appears to be invalid or has expired.</p>
+          <h3 className="text-lg sm:text-xl font-semibold text-slate-900 font-serif mb-2">Invalid Rating Link</h3>
+          <p className="text-slate-600 mb-4 text-sm sm:text-base">The rating link appears to be invalid or has expired.</p>
           <Link
             to="/market"
-            className="inline-flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-medium"
+            className="inline-flex items-center space-x-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-medium text-sm sm:text-base"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
@@ -162,25 +162,26 @@ export default function Rate() {
       <nav className="bg-white border-b border-slate-200 sticky top-0 z-40">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
-            <div className="flex items-center space-x-3">
-              <Link to="/" className="flex items-center space-x-3">
-                <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center">
+            <div className="flex items-center space-x-3 min-w-0">
+              <Link to="/" className="flex items-center space-x-3 min-w-0">
+                <div className="w-10 h-10 bg-gradient-to-br from-emerald-500 to-teal-600 rounded-lg flex items-center justify-center flex-shrink-0">
                   <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
-                <div>
-                  <h1 className="text-xl font-bold font-serif text-slate-900">Verify</h1>
+                <div className="hidden sm:block">
+                  <h1 className="text-lg sm:text-xl font-bold font-serif text-slate-900">Verify</h1>
                   <p className="text-slate-600 text-xs">Leave a Rating</p>
                 </div>
               </Link>
             </div>
 
-            <div className="flex items-center space-x-6">
-              <Link to="/market" className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
+            {/* Desktop Navigation */}
+            <div className="hidden md:flex items-center space-x-4 lg:space-x-6">
+              <Link to="/market" className="text-slate-700 hover:text-slate-900 font-medium transition-colors text-sm lg:text-base">
                 Marketplace
               </Link>
-              <Link to={`/profile/${tech.id}`} className="text-slate-700 hover:text-slate-900 font-medium transition-colors">
+              <Link to={`/profile/${tech.id}`} className="text-slate-700 hover:text-slate-900 font-medium transition-colors text-sm lg:text-base">
                 View Profile
               </Link>
             </div>
@@ -188,19 +189,19 @@ export default function Rate() {
         </div>
       </nav>
 
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-8">
         {/* Success message */}
         {successMessage && (
-          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 mb-6">
-            <div className="flex items-center gap-4">
-              <div className="w-12 h-12 bg-emerald-500 rounded-full flex items-center justify-center">
-                <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-500 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-emerald-900">{successMessage}</h3>
-                <p className="text-emerald-700 text-sm">Your feedback was recorded and the profile rating has been updated.</p>
+                <h3 className="text-base sm:text-lg font-semibold text-emerald-900 mb-1">{successMessage}</h3>
+                <p className="text-emerald-700 text-xs sm:text-sm">Your feedback was recorded and the profile rating has been updated.</p>
               </div>
             </div>
           </div>
@@ -208,12 +209,12 @@ export default function Rate() {
 
         {/* Error */}
         {error && (
-          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 mb-6">
-            <div className="flex items-center">
-              <svg className="h-5 w-5 text-red-400 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <div className="bg-red-50 border border-red-200 rounded-2xl p-4 sm:p-6 mb-4 sm:mb-6">
+            <div className="flex items-start gap-3 sm:gap-4">
+              <svg className="h-5 w-5 sm:h-6 sm:w-6 text-red-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
               </svg>
-              <span className="text-red-700 text-sm font-medium">{error}</span>
+              <span className="text-red-700 text-xs sm:text-sm font-medium">{error}</span>
             </div>
           </div>
         )}
@@ -254,51 +255,51 @@ export default function Rate() {
             </div>
           </div>
 
-          <div className="p-8">
-            <form onSubmit={submitRating} className="space-y-6">
+          <div className="p-4 sm:p-6 md:p-8">
+            <form onSubmit={submitRating} className="space-y-4 sm:space-y-6">
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-4">
+                <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-3 sm:mb-4">
                   How would you rate your experience? <br />
                   Click on a star to set rating
                 </label>
-                <div className="flex items-center space-x-2">
+                <div className="flex items-center gap-1 sm:gap-2 flex-wrap">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <button
                       key={star}
                       type="button"
                       onClick={() => setForm({ ...form, rating: star })}
-                      className="text-4xl transition-transform duration-200 hover:scale-110 focus:scale-110"
+                      className="text-2xl sm:text-3xl md:text-4xl transition-transform duration-200 hover:scale-110 focus:scale-110"
                       aria-label={`Set ${star} star`}
                     >
                       {star <= form.rating ? <span className="text-amber-500">★</span> : <span className="text-slate-300">☆</span>}
                     </button>
                   ))}
-                  <span className="ml-4 text-lg font-semibold text-slate-700">
+                  <span className="ml-2 sm:ml-4 text-sm sm:text-lg font-semibold text-slate-700">
                     {form.rating} {form.rating === 1 ? 'star' : 'stars'}
                   </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4 md:gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Your Name *</label>
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 sm:mb-2">Your Name *</label>
                   <input
                     type="text"
                     value={form.reviewer_name}
                     onChange={e => setForm({ ...form, reviewer_name: e.target.value })}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-sm sm:text-base"
                     placeholder="Enter your name"
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-slate-700 mb-2">Your Email *</label>
+                  <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 sm:mb-2">Your Email *</label>
                   <input
                     type="email"
                     value={form.reviewer_email}
                     onChange={e => setForm({ ...form, reviewer_email: e.target.value })}
-                    className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors text-sm sm:text-base"
                     placeholder="you@example.com"
                     required
                   />
@@ -306,23 +307,23 @@ export default function Rate() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-slate-700 mb-2">Your Review (Optional)</label>
+                <label className="block text-xs sm:text-sm font-semibold text-slate-700 mb-1.5 sm:mb-2">Your Review (Optional)</label>
                 <textarea
                   value={form.comment}
                   onChange={e => setForm({ ...form, comment: e.target.value })}
                   rows={5}
-                  className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors resize-none text-sm sm:text-base"
                   placeholder="Share details about your experience with this professional..."
                 />
-                <div className="text-sm text-slate-500 mt-2">{form.comment.length}/500 characters</div>
+                <div className="text-xs sm:text-sm text-slate-500 mt-1.5 sm:mt-2">{form.comment.length}/500 characters</div>
               </div>
 
-              <div className="flex flex-col sm:flex-row gap-4 pt-6 border-t border-slate-200">
+              <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4 sm:pt-6 border-t border-slate-200">
                 <Link
                   to={`/profile/${tech.id}`}
-                  className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 sm:px-6 py-2 sm:py-3 border border-slate-300 text-slate-700 rounded-lg hover:bg-slate-50 transition-colors font-medium text-sm sm:text-base"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                   <span>Cancel</span>
@@ -331,16 +332,16 @@ export default function Rate() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex-1 flex items-center justify-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 transition-all duration-200 font-medium shadow-sm hover:shadow-md"
+                  className="flex-1 flex items-center justify-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 disabled:opacity-50 transition-all duration-200 font-medium shadow-sm hover:shadow-md text-sm sm:text-base"
                 >
                   {submitting ? (
                     <>
-                      <div className="animate-spin w-5 h-5 border-2 border-white border-t-transparent rounded-full"></div>
+                      <div className="animate-spin w-4 h-4 sm:w-5 sm:h-5 border-2 border-white border-t-transparent rounded-full"></div>
                       <span>Submitting...</span>
                     </>
                   ) : (
                     <>
-                      <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
                       </svg>
                       <span>Submit Rating</span>
@@ -350,8 +351,8 @@ export default function Rate() {
               </div>
             </form>
 
-            <div className="mt-8 pt-6 border-t border-slate-200">
-              <p className="text-xs text-slate-500 text-center">
+            <div className="mt-6 sm:mt-8 pt-4 sm:pt-6 border-t border-slate-200">
+              <p className="text-xs sm:text-xs text-slate-500 text-center leading-relaxed">
                 Your rating helps maintain quality standards on our platform.
                 Your email will not be shared publicly and is only used for verification purposes.
               </p>

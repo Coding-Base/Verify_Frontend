@@ -156,9 +156,9 @@ function Sidebar({
   techProfile?: TechProfile | null;
 }) {
   return (
-    <aside className="w-80 bg-slate-900 text-white min-h-screen flex flex-col">
+    <aside className="w-80 bg-slate-900 text-white min-h-screen flex flex-col fixed lg:relative top-0 left-0 z-50 lg:z-auto">
       {/* Header */}
-      <div className="p-6 border-b border-slate-700">
+      <div className="p-4 sm:p-6 border-b border-slate-700">
         <div className="flex items-center space-x-3">
           <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg flex items-center justify-center">
             <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -166,16 +166,16 @@ function Sidebar({
             </svg>
           </div>
           <div>
-            <h1 className="text-xl font-bold font-serif">Verify</h1>
-            <p className="text-slate-400 text-sm">Professional Portal</p>
+            <h1 className="text-lg sm:text-xl font-bold font-serif">Verify</h1>
+            <p className="text-xs sm:text-sm text-slate-400">Professional Portal</p>
           </div>
         </div>
       </div>
 
       {/* Profile Summary */}
-      <div className="p-6 border-b border-slate-700">
-        <div className="flex items-center space-x-4">
-          <div className="w-12 h-12 bg-slate-700 rounded-full flex items-center justify-center overflow-hidden">
+      <div className="p-4 sm:p-6 border-b border-slate-700">
+        <div className="flex items-center space-x-3 sm:space-x-4">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-slate-700 rounded-full flex items-center justify-center overflow-hidden flex-shrink-0">
             {techProfile?.profile_image ? (
               <img
                 src={resolveMediaUrl(techProfile.profile_image)}
@@ -187,28 +187,28 @@ function Sidebar({
                 }}
               />
             ) : (
-              <svg className="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 sm:w-6 sm:h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
               </svg>
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center space-x-2">
-              <h2 className="font-semibold truncate">{techProfile?.full_name ?? '—'}</h2>
+            <div className="flex items-center gap-1 flex-wrap">
+              <h2 className="text-xs sm:text-sm font-semibold truncate">{techProfile?.full_name ?? '—'}</h2>
               {/* Verified badge (new) */}
               {techProfile?.is_verified ? (
-                <span className="text-emerald-600 bg-emerald-100 px-2 py-0.5 rounded-full text-xs font-medium">✓ Verified</span>
+                <span className="text-emerald-600 bg-emerald-100 px-1.5 py-0.5 rounded-full text-xs font-medium">✓</span>
               ) : (
-                <span className="text-amber-600 bg-amber-100 px-2 py-0.5 rounded-full text-xs font-medium">Unverified</span>
+                <span className="text-amber-600 bg-amber-100 px-1.5 py-0.5 rounded-full text-xs font-medium">!</span>
               )}
             </div>
-            <p className="text-slate-400 text-sm truncate">{techProfile?.service ?? 'Service Professional'}</p>
+            <p className="text-slate-400 text-xs truncate">{techProfile?.service ?? 'Service Professional'}</p>
           </div>
         </div>
       </div>
 
       {/* Navigation */}
-      <nav className="flex-1 p-4 space-y-2">
+      <nav className="flex-1 p-2 sm:p-4 space-y-1 sm:space-y-2 overflow-y-auto">
         <NavItem to="" icon="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6">
           Dashboard
         </NavItem>
@@ -231,32 +231,34 @@ function Sidebar({
           Orders
         </NavItem>
         <NavItem to="market" icon="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
-          Market Preview
+          Market
         </NavItem>
       </nav>
 
       {/* Actions */}
-      <div className="p-4 border-t border-slate-700 space-y-3">
+      <div className="p-2 sm:p-4 border-t border-slate-700 space-y-2 sm:space-y-3">
         <button
           onClick={onCopyProfileLink}
-          className="w-full flex items-center justify-center space-x-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-medium"
+          className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white py-2 sm:py-3 rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 font-medium text-sm sm:text-base"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
           </svg>
-          <span>Copy Profile Link</span>
+          <span className="hidden sm:inline">Copy Profile Link</span>
+          <span className="sm:hidden">Copy Link</span>
         </button>
 
-        <Link to="/report" className="flex items-center justify-center space-x-2 text-slate-300 py-2 rounded-lg hover:bg-slate-800 transition-colors text-sm">
+        <Link to="/report" className="flex items-center justify-center gap-2 text-slate-300 py-2 rounded-lg hover:bg-slate-800 transition-colors text-xs sm:text-sm">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L4.35 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
-          <span>Report Issue</span>
+          <span className="hidden sm:inline">Report Issue</span>
+          <span className="sm:hidden">Report</span>
         </Link>
 
         <button
           onClick={onLogout}
-          className="w-full flex items-center justify-center space-x-2 border border-slate-600 text-slate-300 py-3 rounded-lg hover:bg-slate-800 transition-all duration-200 font-medium"
+          className="w-full flex items-center justify-center gap-2 border border-slate-600 text-slate-300 py-2 sm:py-3 rounded-lg hover:bg-slate-800 transition-all duration-200 font-medium text-sm sm:text-base"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
@@ -272,12 +274,12 @@ function NavItem({ to, icon, children }: { to: string; icon: string; children: R
   return (
     <Link
       to={to}
-      className="flex items-center space-x-3 px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all duration-200 group"
+      className="flex items-center gap-2 sm:gap-3 px-2 sm:px-4 py-2 sm:py-3 rounded-lg text-slate-300 hover:bg-slate-800 hover:text-white transition-all duration-200 group text-xs sm:text-sm"
     >
-      <svg className="w-5 h-5 group-hover:text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <svg className="w-4 h-4 sm:w-5 sm:h-5 group-hover:text-blue-400 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={icon} />
       </svg>
-      <span className="font-medium">{children}</span>
+      <span className="font-medium truncate">{children}</span>
     </Link>
   );
 }
@@ -289,14 +291,14 @@ function TechHome({
   stats: { products?: number; ratings?: number; avgRating?: number; bookings?: number };
 }) {
   const StatCard = ({ title, value, icon, color }: { title: string; value: string | number; icon: string; color: string }) => (
-    <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6 hover:shadow-md transition-shadow duration-200">
-      <div className="flex items-center justify-between">
-        <div>
-          <p className="text-slate-600 text-sm font-medium mb-1">{title}</p>
-          <p className="text-2xl font-bold text-slate-900 font-serif">{value}</p>
+    <div className="bg-white rounded-lg sm:rounded-xl shadow-sm border border-slate-200 p-3 sm:p-6 hover:shadow-md transition-shadow duration-200">
+      <div className="flex items-center justify-between gap-2">
+        <div className="min-w-0">
+          <p className="text-xs sm:text-sm text-slate-600 font-medium mb-0.5 sm:mb-1">{title}</p>
+          <p className="text-lg sm:text-2xl font-bold text-slate-900 font-serif">{value}</p>
         </div>
-        <div className={`w-12 h-12 rounded-lg ${color} flex items-center justify-center`}>
-          <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-lg ${color} flex items-center justify-center flex-shrink-0`}>
+          <svg className="w-5 h-5 sm:w-6 sm:h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={icon} />
           </svg>
         </div>
@@ -305,13 +307,13 @@ function TechHome({
   );
 
   return (
-    <div className="p-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-slate-900 font-serif mb-2">Dashboard Overview</h1>
-        <p className="text-slate-600">Welcome back! Here's your business at a glance.</p>
+    <div className="p-4 sm:p-6 lg:p-8">
+      <div className="mb-4 sm:mb-8">
+        <h1 className="text-2xl sm:text-3xl font-bold text-slate-900 font-serif mb-1 sm:mb-2">Dashboard Overview</h1>
+        <p className="text-xs sm:text-sm text-slate-600">Welcome back! Here's your business at a glance.</p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 lg:gap-6 mb-4 sm:mb-8">
         <StatCard
           title="Total Products"
           value={stats.products ?? 0}
@@ -319,45 +321,45 @@ function TechHome({
           color="bg-gradient-to-br from-blue-500 to-blue-600"
         />
         <StatCard
-          title="Customer Ratings"
+          title="Ratings"
           value={stats.ratings ?? 0}
           icon="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"
           color="bg-gradient-to-br from-amber-500 to-amber-600"
         />
         <StatCard
-          title="Average Rating"
+          title="Avg Rating"
           value={stats.avgRating ?? '—'}
           icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
           color="bg-gradient-to-br from-emerald-500 to-emerald-600"
         />
         <StatCard
-          title="Active Orders"
+          title="Orders"
           value={stats.bookings ?? 0}
           icon="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"
           color="bg-gradient-to-br from-purple-500 to-purple-600"
         />
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-6">
-        <h2 className="text-xl font-semibold text-slate-900 font-serif mb-4">Quick Actions</h2>
-        <div className="flex flex-wrap gap-4">
-          <Link to="products" className="flex items-center space-x-2 px-6 py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors font-medium">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div className="bg-white rounded-xl shadow-sm border border-slate-200 p-4 sm:p-6">
+        <h2 className="text-lg sm:text-xl font-semibold text-slate-900 font-serif mb-3 sm:mb-4">Quick Actions</h2>
+        <div className="flex flex-wrap gap-2 sm:gap-4">
+          <Link to="products" className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors font-medium text-xs sm:text-sm">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
             </svg>
-            <span>Add New Product</span>
+            <span>Add Product</span>
           </Link>
-          <Link to="profile" className="flex items-center space-x-2 px-6 py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors font-medium">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <Link to="profile" className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors font-medium text-xs sm:text-sm">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>
-            <span>Update Profile</span>
+            <span>Profile</span>
           </Link>
-          <Link to="ratings" className="flex items-center space-x-2 px-6 py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors font-medium">
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <Link to="ratings" className="flex items-center gap-1.5 sm:gap-2 px-3 sm:px-6 py-2 sm:py-3 bg-slate-100 text-slate-700 rounded-lg hover:bg-slate-200 transition-colors font-medium text-xs sm:text-sm">
+            <svg className="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
             </svg>
-            <span>View Reviews</span>
+            <span>Reviews</span>
           </Link>
         </div>
       </div>
@@ -1367,45 +1369,29 @@ function AddProjectModal({ onClose }: { onClose: () => void }) {
     setImages(list);
   }
 
- async function handleSubmit(e: React.FormEvent) {
+async function handleSubmit(e: React.FormEvent) {
   e.preventDefault();
   setError(null);
   if (!title.trim()) { setError('Title is required'); return; }
 
   const fd = new FormData();
   fd.append('title', title);
-  fd.append('description', description);
-  fd.append('exact_location', exactLocation);
-  fd.append('client_name', clientName);
-  fd.append('client_contact', clientContact);
-
-  // append files: use same key repeatedly (and also images[] as fallback)
-  images.forEach((f, idx) => {
-    // append with filename (some servers need it)
-    fd.append('images', f, f.name);
-    // also append images[] as fallback for servers expecting that format
-    fd.append('images[]', f, f.name);
-  });
+  fd.append('description', desc);
+  if (price !== '') fd.append('price', String(price));
+  if (image) fd.append('image', image);
 
   setLoading(true);
   try {
-    // IMPORTANT: do NOT set Content-Type header — axios/browser will set it with boundary
-    const res = await api.post(ENDPOINT_PROJECTS, fd);
-    // optionally log response for debugging
-    console.log('create project response', res.data);
+    // Let axios set Content-Type and boundary
+    await api.post(ENDPOINT_PRODUCTS, fd);
     onClose();
   } catch (err: any) {
-    console.error('project create error', err?.response ?? err);
-    // if backend returned serializer errors, show them
-    if (err?.response?.data) {
-      setError(JSON.stringify(err.response.data));
-    } else {
-      setError('Create failed');
-    }
+    setError(err?.response?.data ? JSON.stringify(err.response.data) : 'Product creation failed');
   } finally {
     setLoading(false);
   }
 }
+
 
 
   return (
@@ -1548,6 +1534,7 @@ export default function TechnicianDashboard() {
   const [techProfile, setTechProfile] = useState<TechProfile | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [stats, setStats] = useState<{ products?: number; ratings?: number; avgRating?: number; bookings?: number }>({});
+  const [showMobileMenu, setShowMobileMenu] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -1615,8 +1602,33 @@ export default function TechnicianDashboard() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex">
-      <Sidebar onLogout={handleLogout} onCopyProfileLink={handleCopyProfileLink} techProfile={techProfile} />
+    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+      {/* Mobile menu toggle */}
+      {showMobileMenu && <Sidebar onLogout={handleLogout} onCopyProfileLink={handleCopyProfileLink} techProfile={techProfile} />}
+      
+      {/* Mobile overlay and hamburger */}
+      <div className="lg:hidden sticky top-0 z-40 bg-white border-b border-slate-200 flex items-center justify-between px-4 py-3">
+        <h1 className="text-lg font-bold font-serif text-slate-900">Verify</h1>
+        <button
+          onClick={() => setShowMobileMenu(!showMobileMenu)}
+          className="p-2 rounded-lg hover:bg-slate-100"
+        >
+          {showMobileMenu ? (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          ) : (
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          )}
+        </button>
+      </div>
+
+      {/* Desktop sidebar */}
+      <div className="hidden lg:block lg:w-80">
+        <Sidebar onLogout={handleLogout} onCopyProfileLink={handleCopyProfileLink} techProfile={techProfile} />
+      </div>
 
       <main className="flex-1 overflow-auto">
         <Routes>
@@ -1628,7 +1640,7 @@ export default function TechnicianDashboard() {
           <Route path="orders" element={<OrdersPage />} />
           <Route path="market" element={<MarketPreview />} />
           <Route path="*" element={
-            <div className="p-8 flex items-center justify-center min-h-96">
+            <div className="p-4 sm:p-8 flex items-center justify-center min-h-96">
               <div className="text-center">
                 <svg className="w-16 h-16 text-slate-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
