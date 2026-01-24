@@ -201,12 +201,12 @@ export default function Landing() {
                 What Verify Does
               </h2>
               <p className="text-base sm:text-lg md:text-xl text-slate-600 max-w-2xl mx-auto font-sans">
-                A comprehensive marketplace connecting clients with verified craftsmen and service providers
+                A comprehensive marketplace connecting clients with verified craftsmen and service providers — with clear pricing, real reviews, and showcased work.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8 md:gap-12">
-              {/* Left Column */}
+            <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
+              {/* Left Column: features */}
               <div className="space-y-6 md:space-y-8">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
@@ -218,7 +218,7 @@ export default function Landing() {
                   </div>
                   <div>
                     <h3 className="text-lg md:text-xl font-semibold font-serif text-slate-900 mb-2">Quick Discovery</h3>
-                    <p className="text-slate-600 text-sm md:text-base">Find skilled professionals instantly with advanced search and filtering options by service type, location, and ratings.</p>
+                    <p className="text-slate-600 text-sm md:text-base">Find skilled professionals instantly using smart search filters for service, location, and customer ratings.</p>
                   </div>
                 </div>
 
@@ -232,7 +232,7 @@ export default function Landing() {
                   </div>
                   <div>
                     <h3 className="text-lg md:text-xl font-semibold font-serif text-slate-900 mb-2">Professional Verification</h3>
-                    <p className="text-slate-600 text-sm md:text-base">Identity and background verification ensures you're working with legitimate, trustworthy professionals every time.</p>
+                    <p className="text-slate-600 text-sm md:text-base">We verify IDs, qualifications, and past work so you hire with confidence.</p>
                   </div>
                 </div>
 
@@ -240,30 +240,27 @@ export default function Landing() {
                   <div className="flex-shrink-0">
                     <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-purple-100">
                       <svg className="h-6 w-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2" />
                       </svg>
                     </div>
                   </div>
                   <div>
                     <h3 className="text-lg md:text-xl font-semibold font-serif text-slate-900 mb-2">Transparent Pricing</h3>
-                    <p className="text-slate-600 text-sm md:text-base">View detailed project portfolios and pricing from professionals upfront with no hidden charges.</p>
+                    <p className="text-slate-600 text-sm md:text-base">Compare quotes and see itemized pricing so projects stay on budget with no surprises.</p>
                   </div>
                 </div>
-              </div>
 
-              {/* Right Column */}
-              <div className="space-y-6 md:space-y-8">
                 <div className="flex gap-4">
                   <div className="flex-shrink-0">
                     <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-red-100">
                       <svg className="h-6 w-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.25 11.25l.041-.02a.75.75 0 111.063 1.063l-.041.02a.75.75 0 11-1.063-1.063zM7.5 15h3.75m3.75 0h3.75m-9-30h18a4.5 4.5 0 014.5 4.5v18a4.5 4.5 0 01-4.5 4.5h-18a4.5 4.5 0 01-4.5-4.5v-18a4.5 4.5 0 014.5-4.5z" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.25 11.25l.041-.02a.75.75 0 111.063 1.063l-.041.02" />
                       </svg>
                     </div>
                   </div>
                   <div>
                     <h3 className="text-lg md:text-xl font-semibold font-serif text-slate-900 mb-2">Community Reviews</h3>
-                    <p className="text-slate-600 text-sm md:text-base">Build trust with verified client reviews and detailed ratings that showcase real work quality and reliability.</p>
+                    <p className="text-slate-600 text-sm md:text-base">Read verified reviews and ratings from real clients to make informed hiring decisions.</p>
                   </div>
                 </div>
 
@@ -277,7 +274,7 @@ export default function Landing() {
                   </div>
                   <div>
                     <h3 className="text-lg md:text-xl font-semibold font-serif text-slate-900 mb-2">Project Showcase</h3>
-                    <p className="text-slate-600 text-sm md:text-base">Professionals can showcase completed projects with photos and descriptions to demonstrate their expertise and quality.</p>
+                    <p className="text-slate-600 text-sm md:text-base">Explore portfolios with photos and case descriptions highlighting each professional's skills.</p>
                   </div>
                 </div>
 
@@ -285,16 +282,80 @@ export default function Landing() {
                   <div className="flex-shrink-0">
                     <div className="flex items-center justify-center h-12 w-12 rounded-xl bg-orange-100">
                       <svg className="h-6 w-6 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4" />
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4" />
                       </svg>
                     </div>
                   </div>
                   <div>
                     <h3 className="text-lg md:text-xl font-semibold font-serif text-slate-900 mb-2">Direct Communication</h3>
-                    <p className="text-slate-600 text-sm md:text-base">Connect directly with professionals to discuss your project needs and get personalized quotes and recommendations.</p>
+                    <p className="text-slate-600 text-sm md:text-base">Message professionals directly to discuss project details and get tailored quotes.</p>
                   </div>
                 </div>
               </div>
+
+              {/* Right Column: image gallery */}
+              <div className="space-y-6 md:space-y-8">
+                <div className="rounded-lg overflow-hidden shadow-sm">
+                  <img src="https://source.unsplash.com/1200x800/?craftsman,workshop" alt="Craftsman workshop" className="w-full h-64 object-cover sm:h-80" />
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="rounded-lg overflow-hidden shadow-sm">
+                    <img src="https://source.unsplash.com/800x600/?electrician" alt="Electrician at work" className="w-full h-40 object-cover sm:h-48" />
+                  </div>
+                  <div className="rounded-lg overflow-hidden shadow-sm">
+                    <img src="https://source.unsplash.com/800x600/?plumber" alt="Plumber on site" className="w-full h-40 object-cover sm:h-48" />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="col-span-1 rounded-lg overflow-hidden">
+                    <img src="https://source.unsplash.com/400x400/?carpenter" alt="Carpenter" className="w-full h-24 object-cover" />
+                  </div>
+                  <div className="col-span-1 rounded-lg overflow-hidden">
+                    <img src="https://source.unsplash.com/400x400/?tools" alt="Tools and equipment" className="w-full h-24 object-cover" />
+                  </div>
+                  <div className="col-span-1 rounded-lg overflow-hidden">
+                    <img src="https://source.unsplash.com/400x400/?construction" alt="Construction site" className="w-full h-24 object-cover" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Articles & Guides Section */}
+        <section className="py-8 md:py-12 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="text-center mb-8">
+              <h3 className="text-2xl sm:text-3xl font-semibold font-serif text-slate-900">Articles & Guides</h3>
+              <p className="text-sm sm:text-base text-slate-600 max-w-2xl mx-auto mt-2">Practical tips and how-tos for hiring, managing projects, and getting the most from your professional.</p>
+            </div>
+
+            <div className="grid sm:grid-cols-3 gap-6">
+              <article className="bg-slate-50 rounded-xl p-4 hover:shadow-lg transition-shadow">
+                <div className="rounded-md overflow-hidden mb-3">
+                  <img src="https://source.unsplash.com/800x500/?home-repair" alt="Home repair" className="w-full h-40 object-cover" />
+                </div>
+                <h4 className="font-semibold text-slate-900 mb-2">How to Choose the Right Craftsman</h4>
+                <p className="text-sm text-slate-600">Key questions to ask, verification checkpoints, and what to expect in quotes.</p>
+              </article>
+
+              <article className="bg-slate-50 rounded-xl p-4 hover:shadow-lg transition-shadow">
+                <div className="rounded-md overflow-hidden mb-3">
+                  <img src="https://source.unsplash.com/800x500/?renovation" alt="Renovation" className="w-full h-40 object-cover" />
+                </div>
+                <h4 className="font-semibold text-slate-900 mb-2">Preparing for a Home Project</h4>
+                <p className="text-sm text-slate-600">A checklist to get your site ready and avoid common delays and extra costs.</p>
+              </article>
+
+              <article className="bg-slate-50 rounded-xl p-4 hover:shadow-lg transition-shadow">
+                <div className="rounded-md overflow-hidden mb-3">
+                  <img src="https://source.unsplash.com/800x500/?safety,tools" alt="Safety and tools" className="w-full h-40 object-cover" />
+                </div>
+                <h4 className="font-semibold text-slate-900 mb-2">Understanding Pricing & Estimates</h4>
+                <p className="text-sm text-slate-600">Learn how prices are estimated and how to compare multiple quotes effectively.</p>
+              </article>
             </div>
           </div>
         </section>
